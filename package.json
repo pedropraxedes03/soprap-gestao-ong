@@ -1,0 +1,33 @@
+{
+  "name": "soprap-gestao-ong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de Gestão de Lares Temporários, Resgates e Mantimentos — ONG SOPRAP (Apucarana/PR)",
+  "type": "module",
+  "author": "Pedro Praxedes (pedropraxedes03)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "start:api": "node --experimental-strip-types server/index.ts",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}
