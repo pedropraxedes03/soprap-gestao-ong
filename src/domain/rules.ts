@@ -395,16 +395,16 @@ export function computeDashboardSummary(
 
   for (const a of animais) {
     const vol = volMap.get(a.voluntario_id);
-    const speciesPt = a.tipo === 'cachorro' ? 'Cachorro' : 'Gato';
-    const speciesEn = a.tipo === 'cachorro' ? 'Dog' : 'Cat';
+    const speciesPt = a.tipo === 'cachorro' ? 'cão' : 'gato';
+    const speciesEn = a.tipo === 'cachorro' ? 'dog' : 'cat';
     events.push({
       id: `rescue-${a.id}`,
       kind: 'resgate',
       date: a.criado_em.slice(0, 10),
-      titlePt: `Resgate registrado: ${a.nome} (${speciesPt})`,
-      titleEn: `Rescue logged: ${a.nome} (${speciesEn})`,
-      subtitlePt: `${a.local_resgate} • Lar: ${vol?.nome ?? '-'}`,
-      subtitleEn: `${a.local_resgate} • Foster: ${vol?.nome ?? '-'}`,
+      titlePt: `Resgate de ${a.nome} (${speciesPt})`,
+      titleEn: `Rescue of ${a.nome} (${speciesEn})`,
+      subtitlePt: `${a.local_resgate}, lar de ${vol?.nome ?? '-'}`,
+      subtitleEn: `${a.local_resgate}, foster home of ${vol?.nome ?? '-'}`,
     });
 
     if (a.adotado && a.data_adocao) {
@@ -412,9 +412,9 @@ export function computeDashboardSummary(
         id: `adoption-${a.id}`,
         kind: 'adocao',
         date: a.data_adocao,
-        titlePt: `${a.nome} ganhou uma família definitiva!`,
-        titleEn: `${a.nome} found a forever home!`,
-        subtitlePt: `Estava acolhido por ${vol?.nome ?? '-'} (${vol?.bairro ?? '-'})`,
+        titlePt: `Adoção concluída de ${a.nome}`,
+        titleEn: `Adoption completed for ${a.nome}`,
+        subtitlePt: `Acolhimento anterior com ${vol?.nome ?? '-'} (${vol?.bairro ?? '-'})`,
         subtitleEn: `Previously fostered by ${vol?.nome ?? '-'} (${vol?.bairro ?? '-'})`,
       });
     }
@@ -426,10 +426,10 @@ export function computeDashboardSummary(
       id: `supply-${m.id}`,
       kind: 'mantimento',
       date: m.data_entrega,
-      titlePt: `Entrega: ${m.descricao}`,
-      titleEn: `Supply delivered: ${m.descricao}`,
-      subtitlePt: `${m.categoria} • Destino: ${vol?.nome ?? '-'} (${vol?.bairro ?? '-'})`,
-      subtitleEn: `${m.categoria} • Foster: ${vol?.nome ?? '-'} (${vol?.bairro ?? '-'})`,
+      titlePt: `Entrega de ${m.descricao}`,
+      titleEn: `Delivery of ${m.descricao}`,
+      subtitlePt: `${m.categoria} para ${vol?.nome ?? '-'} (${vol?.bairro ?? '-'})`,
+      subtitleEn: `${m.categoria} for ${vol?.nome ?? '-'} (${vol?.bairro ?? '-'})`,
       amountBrl: m.valor_total,
     });
   }
